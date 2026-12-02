@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MY LIFE, MY SOUNDTRACK — Phan Thị Khánh Chi</title>
+    <meta
+      name="description"
+      content="MY LIFE, MY SOUNDTRACK — Personal creative portfolio of Phan Thị Khánh Chi, Digital Marketing student at Foreign Trade University."
+    />
+
+    <!-- Editorial Typography: Cormorant Garamond, Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <!-- Hidden File Inputs for Personalization -->
+    <input type="file" id="portraitFileInput" accept="image/*" hidden />
+    <input type="file" id="audioFileInput" accept="audio/*" hidden />
+    <input type="file" id="cvFileInput" accept="application/pdf,.pdf" hidden />
+
+    <!-- =====================================================================
+         NAVIGATION
+         ===================================================================== -->
+    <header class="site-header">
+      <div class="container nav-inner">
+        <a href="#home" class="brand-mark" aria-label="My Life, My Soundtrack Home">
+          <span class="brand-disc" aria-hidden="true"></span>
+          <span>MY LIFE, MY SOUNDTRACK</span>
+        </a>
+
+        <nav aria-label="Primary Navigation">
+          <ul class="nav-links" id="navLinks">
+            <li><a href="#home" class="active">Home</a></li>
+            <li><a href="#about">About Me</a></li>
+            <li><a href="#journey">My Journey</a></li>
+            <li><a href="#projects">My Projects</a></li>
+            <li><a href="#skills">My Skills</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-actions">
+          <button
+            type="button"
+            class="btn-studio-toggle"
+            id="toggleEditModeBtn"
+            title="Toggle inline editing for placeholders"
+          >
+            <span aria-hidden="true">✎</span>
+            <span id="editModeLabel">Customize</span>
+          </button>
+          <button
+            type="button"
+            class="nav-toggle"
+            id="navToggleBtn"
+            aria-label="Toggle Menu"
+            aria-expanded="false"
+          >
+            ☰
+          </button>
+        </div>
+      </div>
+
+      <!-- Studio Edit Mode Banner -->
+      <div class="studio-banner" id="studioBanner">
+        <div class="container studio-banner-inner">
+          <div>
+            <strong>Studio Edit Mode Active:</strong> Click any highlighted text or placeholder to edit it directly. Changes save automatically in your browser.
+          </div>
+          <div class="studio-banner-actions">
+            <button type="button" class="btn-mini" id="uploadCvPdfBtn">Upload CV PDF</button>
+            <button type="button" class="btn-mini" id="exportDataBtn">Export JSON</button>
+            <button type="button" class="btn-mini" id="resetDataBtn">Reset Defaults</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- ===================================================================
+           1. HOME
+           =================================================================== -->
+      <section id="home" class="hero-section">
+        <div class="container hero-grid">
+          <div class="hero-copy reveal is-visible">
+            <div class="hero-meta-strip">
+              <span class="catalog-pill">ALBUM NO. 01 · FTU HANOI</span>
+              <span class="eyebrow">Side A · Overture</span>
+            </div>
+
+            <h1 class="hero-headline">
+              THIS IS MY <span class="accent-word">FREQUENCY.</span>
+            </h1>
+
+            <div class="hero-identity">
+              <h2 class="hero-name" data-editable="profile.fullName">Phan Thị Khánh Chi</h2>
+              <span class="hero-role" data-editable="profile.title">Digital Marketing Student · Foreign Trade University</span>
+            </div>
+
+            <p class="hero-intro" data-editable="profile.heroIntro">
+              Digital Marketing student at Foreign Trade University in Hanoi — turning audience insights into meaningful brand stories, guided by empathy, creativity, and a lifelong love for singing.
+            </p>
+
+            <div class="hero-cta-row">
+              <a href="#about" class="btn btn-primary">
+                <span>Explore My Story</span>
+                <span aria-hidden="true">→</span>
+              </a>
+              <button type="button" class="btn btn-outline" id="heroPlayBtn">
+                <span id="heroPlayIcon" aria-hidden="true">▶</span>
+                <span id="heroPlayLabel">Play Soundtrack</span>
+              </button>
+            </div>
+
+            <div class="hero-frequency-bar" aria-label="Audio frequency visualizer">
+              <div>
+                <div class="font-mono" style="font-size: 0.68rem; color: var(--burgundy); text-transform: uppercase; letter-spacing: 0.12em;">
+                  Now Tuning
+                </div>
+                <div id="heroTrackName" style="font-size: 0.88rem; font-weight: 600;">
+                  Track 01 · This Is My Frequency
+                </div>
+              </div>
+              <div class="waveform-bars" id="heroWaveform" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <div class="hero-visual reveal is-visible">
+            <div class="vinyl-turntable">
+              <span class="turntable-corner">MY LIFE, MY SOUNDTRACK</span>
+              <span class="turntable-rpm">33⅓ RPM · STEREO</span>
+
+              <!-- Tonearm SVG -->
+              <svg class="tonearm" viewBox="0 0 100 160" fill="none" aria-hidden="true">
+                <circle cx="76" cy="20" r="14" fill="#141112" stroke="#D8A1AC" stroke-width="2" />
+                <circle cx="76" cy="20" r="5" fill="#6B1D2F" />
+                <path d="M76 26 L56 108 L40 132" stroke="#141112" stroke-width="4.5" stroke-linecap="round" />
+                <rect x="31" y="127" width="14" height="22" rx="3" transform="rotate(24 31 127)" fill="#6B1D2F" />
+              </svg>
+
+              <!-- Spinning Vinyl Disc + Portrait Label -->
+              <div class="vinyl-disc-stage">
+                <div class="portrait-label" id="portraitFrame">
+                  <div class="portrait-placeholder" id="portraitPlaceholder">
+                    <span class="portrait-monogram">KC</span>
+                    <span class="portrait-caption">Portrait Placeholder</span>
+                  </div>
+                  <img id="portraitImg" alt="Portrait of Phan Thị Khánh Chi" hidden />
+                </div>
+              </div>
+            </div>
+
+            <div class="portrait-actions">
+              <button type="button" class="btn-upload-subtle" id="uploadPortraitBtn">
+                <span aria-hidden="true">📷</span>
+                <span>Upload / Replace Portrait</span>
+              </button>
+              <button type="button" class="btn-upload-subtle" id="heroUploadVocalBtn">
+                <span aria-hidden="true">🎤</span>
+                <span>Upload Singing Track</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           2. ABOUT ME
+           =================================================================== -->
+      <section id="about" class="section section-warm">
+        <div class="container">
+          <div class="section-header reveal">
+            <div>
+              <span class="eyebrow">Track 01 · Liner Notes</span>
+              <h2 class="section-title">About Me</h2>
+            </div>
+            <p class="section-subtitle">
+              Where analytical marketing meets the warmth of live music and authentic human connection.
+            </p>
+          </div>
+
+          <div class="about-grid">
+            <div class="reveal">
+              <blockquote class="about-lead" data-editable="about.leadQuote">
+                “As an ISFP, I bring empathy, adaptability, and initiative to every team I join.”
+              </blockquote>
+              <p class="about-body" data-editable="about.bio">
+                I enjoy understanding people’s needs — whether they’re users, clients, or partners — and turning those insights into meaningful action. I'm open to challenges and see every experience as a chance to grow, communicate better, and deliver value.
+              </p>
+              <p class="about-body" data-editable="about.singingStory">
+                [Editable: Share how singing and music shape your creative voice, stage confidence, and approach to storytelling.]
+              </p>
+
+              <div class="about-highlights" id="aboutInterests"></div>
+            </div>
+
+            <aside class="liner-card reveal" aria-label="Album sleeve profile notes">
+              <div class="liner-card-header">
+                <span class="font-mono" style="font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--burgundy);">
+                  Artist Profile · Liner Sheet
+                </span>
+                <span class="font-mono" style="font-size: 0.72rem; color: var(--ink-muted);">
+                  HANOI, VN
+                </span>
+              </div>
+
+              <div class="liner-rows">
+                <div>
+                  <div class="liner-row-label">Education</div>
+                  <div class="liner-row-value" data-editable="about.educationDetails">
+                    Foreign Trade University — Digital Marketing
+                  </div>
+                  <div class="liner-row-note" data-editable="about.educationNote">
+                    [Editable: Expected graduation year, GPA, or notable coursework]
+                  </div>
+                </div>
+
+                <div>
+                  <div class="liner-row-label">Personality &amp; Strengths</div>
+                  <div class="liner-row-value" data-editable="about.personality">
+                    ISFP · Empathy · Adaptability · Initiative
+                  </div>
+                  <div class="liner-row-note" id="aboutStrengthsText"></div>
+                </div>
+
+                <div>
+                  <div class="liner-row-label">Stage &amp; Speaking Honors (09/2022 – 05/2024)</div>
+                  <div class="liner-row-value">
+                    Finalist of Speak To Lead (U.S. Embassy) &amp; Talk Green Future (Vingroup)
+                  </div>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           3. MY JOURNEY (Tracklist)
+           =================================================================== -->
+      <section id="journey" class="section">
+        <div class="container">
+          <div class="section-header reveal">
+            <div>
+              <span class="eyebrow">Track 02 · The Tracklist</span>
+              <h2 class="section-title">My Journey</h2>
+            </div>
+            <p class="section-subtitle">
+              Internships, international exchange in South Korea, public speaking stages, and leadership chapters.
+            </p>
+          </div>
+
+          <div class="journey-tabs" role="tablist" aria-label="Filter journey tracks">
+            <button type="button" class="filter-tab active" data-filter="All">All Tracks</button>
+            <button type="button" class="filter-tab" data-filter="Internship">Internships</button>
+            <button type="button" class="filter-tab" data-filter="Exchange">South Korea Exchange</button>
+            <button type="button" class="filter-tab" data-filter="Leadership">Leadership &amp; Honors</button>
+            <button type="button" class="filter-tab" data-filter="Extracurricular">Extracurriculars</button>
+          </div>
+
+          <div class="tracklist-album reveal">
+            <div class="tracklist-head">
+              <span>NO. / CHAPTER &amp; ROLE</span>
+              <span>TIMELINE · CLICK TRACK FOR LINER NOTES</span>
+            </div>
+            <div id="journeyTracklist"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           4. MY PROJECTS (Album Cover Cards)
+           =================================================================== -->
+      <section id="projects" class="section section-warm">
+        <div class="container">
+          <div class="section-header reveal">
+            <div>
+              <span class="eyebrow">Track 03 · Discography</span>
+              <h2 class="section-title">My Projects</h2>
+            </div>
+            <p class="section-subtitle">
+              Selected campaigns &amp; initiatives packaged as limited-edition records. Select any sleeve to inspect role, contributions, and results.
+            </p>
+          </div>
+
+          <div class="projects-grid" id="projectsGrid"></div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           5. MY SKILLS
+           =================================================================== -->
+      <section id="skills" class="section">
+        <div class="container">
+          <div class="section-header reveal">
+            <div>
+              <span class="eyebrow">Track 04 · Studio Console</span>
+              <h2 class="section-title">My Skills</h2>
+            </div>
+            <p class="section-subtitle">
+              Marketing craft, storytelling frequency, and bilingual communication tuned for collaborative teams.
+            </p>
+          </div>
+
+          <div class="skills-layout">
+            <div class="eq-console reveal" aria-label="Core skills mixing console">
+              <div class="eq-console-top">
+                <span>CHANNEL MIXER · CORE DISCIPLINES</span>
+                <span>ANALOG EQ</span>
+              </div>
+              <div class="eq-channels" id="skillsEqualizer"></div>
+            </div>
+
+            <div class="language-panel reveal">
+              <div id="languageCards" style="display: grid; gap: 1.25rem;"></div>
+
+              <div class="language-card">
+                <div class="liner-row-label">Studio Traits (From CV)</div>
+                <div class="trait-chips" id="studioTraits"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           6. CONTACT
+           =================================================================== -->
+      <section id="contact" class="section">
+        <div class="container">
+          <div class="contact-box reveal">
+            <div class="contact-grid">
+              <div>
+                <span class="eyebrow" style="color: var(--dusty-pink);">
+                  Final Track · Outro
+                </span>
+                <h2 class="contact-closing">
+                  TO BE <span>CONTINUED...</span>
+                </h2>
+                <p class="contact-copy">
+                  Open to Digital Marketing internships, brand collaborations, and creative storytelling opportunities. Let’s create the next track together.
+                </p>
+              </div>
+
+              <div class="contact-cards">
+                <div class="contact-item">
+                  <div>
+                    <div class="contact-item-label">Email</div>
+                    <a
+                      href="mailto:khanhchiuni24@gmail.com"
+                      class="contact-item-value"
+                      id="contactEmailLink"
+                      data-editable="profile.email"
+                    >
+                      khanhchiuni24@gmail.com
+                    </a>
+                  </div>
+                  <button type="button" class="contact-item-action" id="copyEmailBtn">
+                    Copy
+                  </button>
+                </div>
+
+                <div class="contact-item">
+                  <div>
+                    <div class="contact-item-label">LinkedIn</div>
+                    <div class="contact-item-value" id="linkedinDisplay" data-editable="profile.linkedinUrl">
+                      [Editable: Add your LinkedIn URL]
+                    </div>
+                  </div>
+                  <a
+                    href="#contact"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="contact-item-action"
+                    id="linkedinOpenBtn"
+                  >
+                    Edit / Open
+                  </a>
+                </div>
+
+                <div class="contact-item">
+                  <div>
+                    <div class="contact-item-label">Curriculum Vitae</div>
+                    <div class="contact-item-value" id="cvLabel">
+                      Phan Thị Khánh Chi — Resume
+                    </div>
+                  </div>
+                  <button type="button" class="contact-item-action" id="downloadCvBtn">
+                    Download CV
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        MY LIFE, MY SOUNDTRACK · PHAN THỊ KHÁNH CHI · DIGITAL MARKETING PORTFOLIO
+      </div>
+    </footer>
+
+    <!-- =====================================================================
+         DOCKED INTERACTIVE MUSIC PLAYER
+         ===================================================================== -->
+    <aside class="music-dock" aria-label="Interactive Soundtrack Player">
+      <div class="container music-dock-inner">
+        <div class="player-track-info">
+          <div class="mini-vinyl" aria-hidden="true"></div>
+          <div style="min-width: 0;">
+            <div class="player-title" id="dockTrackTitle">This Is My Frequency</div>
+            <div class="player-artist" id="dockTrackSubtitle">Side A · Intro Acoustic Pad</div>
+          </div>
+        </div>
+
+        <div class="player-controls">
+          <button type="button" class="player-icon-btn" id="prevTrackBtn" aria-label="Previous track">
+            ⏮
+          </button>
+          <button
+            type="button"
+            class="player-icon-btn player-play-btn"
+            id="playPauseBtn"
+            aria-label="Play or pause soundtrack"
+          >
+            ▶
+          </button>
+          <button type="button" class="player-icon-btn" id="nextTrackBtn" aria-label="Next track">
+            ⏭
+          </button>
+        </div>
+
+        <div class="player-progress-wrap">
+          <span class="player-time" id="currentTimeLabel">0:00</span>
+          <input
+            type="range"
+            min="0"
+            max="48"
+            value="0"
+            step="1"
+            class="player-range"
+            id="progressScrubber"
+            aria-label="Track progress"
+          />
+          <span class="player-time" id="durationTimeLabel">0:48</span>
+        </div>
+
+        <div class="player-right-actions">
+          <button type="button" class="btn-upload-audio" id="dockUploadAudioBtn" title="Play your own singing recording (.mp3, .wav, .m4a)">
+            <span aria-hidden="true">🎤</span>
+            <span class="upload-audio-full">Load Singing Audio</span>
+            <span class="upload-audio-short">Vocal</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- =====================================================================
+         PROJECT LINER NOTES MODAL
+         ===================================================================== -->
+    <div
+      class="modal-backdrop"
+      id="projectModal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modalProjectTitle"
+    >
+      <div class="modal-dialog">
+        <button type="button" class="modal-close" id="closeModalBtn" aria-label="Close modal">
+          ✕
+        </button>
+        <div class="modal-grid">
+          <div id="modalCoverWrap"></div>
+          <div>
+            <div class="eyebrow" id="modalCatalog">SIDE A · #KC-01</div>
+            <h3 class="section-title" id="modalProjectTitle" style="font-size: 2.3rem; margin-top: 0.35rem;">
+              Project Name
+            </h3>
+            <p id="modalTagline" style="color: var(--ink-muted); margin-top: 0.35rem;"></p>
+
+            <div class="modal-detail-block">
+              <div class="modal-detail-label">My Role &amp; Timeline</div>
+              <div id="modalRole"></div>
+              <div id="modalTimeline" style="font-size: 0.86rem; color: var(--ink-muted); margin-top: 0.25rem;"></div>
+            </div>
+
+            <div class="modal-detail-block">
+              <div class="modal-detail-label">Key Contributions</div>
+              <div id="modalContributions"></div>
+            </div>
+
+            <div class="modal-detail-block">
+              <div class="modal-detail-label">Results &amp; Impact</div>
+              <div id="modalResults"></div>
+            </div>
+
+            <div style="margin-top: 1.35rem; display: flex; flex-wrap: wrap; gap: 0.65rem;">
+              <button type="button" class="btn btn-primary" id="modalEditToggleBtn" style="padding: 0.65rem 1.2rem; font-size: 0.84rem;">
+                ✎ Edit Project Details
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Feedback -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script defer src="js/data.js"></script>
+    <script defer src="js/audio.js"></script>
+    <script defer src="js/app.js"></script>
+  </body>
+</html>
